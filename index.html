@@ -174,7 +174,7 @@ aside #grip em{background:var(--hot);color:var(--bg);border:0;border-radius:8px;
 #inset{position:absolute;left:14px;bottom:72px;width:min(320px,36%);height:min(270px,42%);background:var(--sea);border:2px solid var(--ink);border-radius:10px;overflow:hidden;z-index:1}
 #inset>svg{width:100%;height:100%;display:block}#inset button{position:absolute;top:0;left:0;background:var(--ink);color:var(--bg);border-radius:0 0 10px 0;font-weight:700;z-index:1}
 #years{display:flex;align-items:center;gap:8px;flex:1 1 300px}
-#play{border:1.5px solid var(--line);min-width:66px}#play:hover{border-color:var(--ink)}
+#play{border:1.5px solid var(--line);min-width:66px}#play{touch-action:manipulation}@media(hover:hover){#play:hover{border-color:var(--ink)}}
 #years input{flex:1;accent-color:var(--hot);height:44px;min-width:90px}#ylab{flex:none;font-weight:700;min-width:7.2em}
 #ynote{font-size:.9375rem;flex-basis:100%;margin:0}#ynote:empty{display:none}
 .cap{display:flex;align-items:center;margin:0 -10px}.cap button{padding:0 14px;font-size:1.5rem;line-height:1}.cap .t{flex:1;font-size:1rem;line-height:1.2;text-align:left;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cap button:hover{background:var(--hover)}
@@ -918,7 +918,8 @@ const ys=Object.values(S.P).flatMap(p=>placed(p).map(e=>+yr(e.date))).filter(Boo
 $('ylab').textContent=S.year===null?tx('allYears'):tx('upTo',S.year);if(S.year!==null){const n=Object.values(S.P).flatMap(placed).filter(e=>!yr(e.date)).length;const e=S.H.filter(e=>e.year<=S.year).pop();add($('ynote'),[]);$('ynote').replaceChildren();add($('ynote'),[e?lk(span(e)+', '+evPlace(e)+': '+e.title,()=>openEvent(e)):'',n?el('span',{class:'lost'},tx('lost',n)):'']);S.now=e&&S.year-(e.end||e.year)<=2?e.place:null}else{$('ynote').replaceChildren();S.now=null}
 for(const d of $('mk').querySelectorAll('.dot'))d.classList.toggle('now',!!S.now&&d.dataset.k.split(' ').includes(S.now))}
 let timer=0;function stop(){clearInterval(timer);timer=0;$('play').textContent=tx('play')}
-$('play').onclick=()=>{if(timer)return stop();if(!S.d)return;const R=$('yr');if(S.year===null)S.year=+R.min;$('play').textContent=tx('pause');timer=setInterval(()=>{S.year+=still()?10:1;if(S.year>=+R.max){S.year=null;stop()}drawMap()},still()?1200:90)};
+let halted=0;const hush=()=>{if(timer){stop();halted=Date.now()}};$('play').addEventListener('pointerdown',hush);$('map').addEventListener('pointerdown',hush);
+$('play').onclick=e=>{if(timer)return stop();if(e.detail&&Date.now()-halted<900)return;if(!S.d)return;const R=$('yr');if(S.year===null)S.year=+R.min;$('play').textContent=tx('pause');timer=setInterval(()=>{S.year+=still()?10:1;if(S.year>=+R.max){S.year=null;stop()}drawMap()},still()?1200:90)};
 $('yr').oninput=()=>{stop();S.year=+$('yr').value>=+$('yr').max?null:+$('yr').value;drawMap();if(S.place=='all')pane()};
 const norm=s=>(s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const root=w=>(w.length>5?w.replace(/([aeiouy]{1,2}|[bcdfghjklmnprstwz])$/,''):w.replace(/(?<=....)[aeiouy]$/,'')).slice(0,8),like=(w,t)=>{let n=0;while(n<w.length&&w[n]==t[n])n++;const a=t.length-n,b=w.length-n;return !b||b<=3&&(a<=1&&n>=(S.lang=='pl'?3:4)||a<=2&&n>=5)};
