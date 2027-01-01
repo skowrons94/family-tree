@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Radici</title><defs><clipPath id="rdx-l"><rect width="32" height="64"/></clipPath><clipPath id="rdx-r"><rect x="32" width="32" height="64"/></clipPath>
+<g id="rdx-t"><circle cx="20" cy="22" r="9"/><circle cx="26" cy="13" r="8.5"/><circle cx="38" cy="13" r="8.5"/><circle cx="44" cy="22" r="9"/><circle cx="32" cy="21" r="10"/><path d="M28.5 28h7v14c0 3 1 4 3 6h-13c2-2 3-3 3-6z"/></g></defs><rect width="64" height="64" rx="14" fill="#2a141c"/><g><use href="#rdx-t" fill="#f6c619" clip-path="url(#rdx-l)"/>
+<use href="#rdx-t" fill="#e0405f" clip-path="url(#rdx-r)"/>
+<g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 44C26 49 18 51 10 54M29 46C27 51 25 54 23 57" stroke="#f6c619"/>
+<path d="M34 44C38 49 46 51 54 54M35 46C37 51 39 54 41 57" stroke="#e0405f"/>
+</g></g></svg>
